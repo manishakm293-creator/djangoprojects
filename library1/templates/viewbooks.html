@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3 class="text-center mt-3">View books</h3>
+
+<!--{% for i in books %}-->
+
+<!--{{i.tittle}} {{i.author}} {{i.price}} {{i.pages}} {{i.language}}<br>-->
+<!--{% endfor %}-->
+<table class="table table-bordered">
+    <tr>
+        <th>Image</th>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Price</th>
+        <th>Pages</th>
+        <th>Language</th>
+
+    </tr>
+    {% for i in books %}
+    <tr>
+        <td><img src="{{i.image.url}}" height="100px;" width="100px;"></td>
+        <td>{{i.title}}</td>
+        <td>{{i.author}}</td>
+        <td>{{i.price}}</td>
+        <td>{{i.pages}}</td>
+        <td>{{i.language}}</td>
+        <td>
+            <a class="btn btn-danger" href="{% url 'books:detail' i.id %}">Detail</a>
+            <a class="btn btn-danger" href="{% url 'books:edit' i.id %}">Edit</a>
+            <a class="btn btn-danger" href="{% url 'books:delete' i.id %}">Delete</a>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
